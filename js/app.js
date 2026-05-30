@@ -7,6 +7,8 @@ function fnValidarCampo(){
 
     const campoResultado = document.getElementById('resultado')
 
+    const regexNomeCompleto = /^[A-Za-zÀ-ÿ]+(?:\s[A-Za-zÀ-ÿ]+)+$/
+
     // .trim() remove os espaços no início e fim do texto
 
     // .length conta quantos caracteres o texto possui
@@ -36,6 +38,12 @@ function fnValidarCampo(){
     }
 
     // Regex
+
+    if(regexNomeCompleto.test(nomeCompleto) == false){
+        fnExibirVermelho()
+        campoResultado.innerText = "O nome deve conter apenas letras."
+        return
+    }
 
     campoResultado.innerText = "Sucesso!"
     campoResultado.style.color = "green"
