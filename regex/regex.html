@@ -32,7 +32,7 @@
             <div class="col-12">
               <label for="tituloFilme" class="form-label">Título do Filme</label>
               <input type="text" class="form-control" id="tituloFilme" name="tituloFilme"
-                placeholder="Ex.: Cidade de Deus">
+                placeholder="Ex.: Cidade de Deus" required>
             </div>
 
             <div class="col-12">
@@ -43,24 +43,24 @@
 
             <div class="col-md-4">
               <label for="anoProducao" class="form-label">Ano de Produção</label>
-              <input type="number" class="form-control" id="anoProducao" name="anoProducao" placeholder="Ex.: 2024">
+              <input type="number" class="form-control" id="anoProducao" name="anoProducao" placeholder="Ex.: 2024" required>
             </div>
 
             <div class="col-md-4">
               <label for="dataLancamento" class="form-label">Data de Lançamento</label>
-              <input type="date" class="form-control" id="dataLancamento" name="dataLancamento">
+              <input type="date" class="form-control" id="dataLancamento" name="dataLancamento" required>
             </div>
 
             <div class="col-md-4">
               <label for="duracaoMinutos" class="form-label">Duração (Minutos)</label>
               <input type="number" class="form-control" id="duracaoMinutos" name="duracaoMinutos"
-                placeholder="Ex.: 120">
+                placeholder="Ex.: 120" required>
             </div>
 
             <div class="col-md-6">
               <label for="generoPrincipal" class="form-label">Gênero Principal</label>
 
-              <select class="form-select" id="generoPrincipal" name="generoPrincipal">
+              <select class="form-select" id="generoPrincipal" name="generoPrincipal" required>
                 <option selected value="">Selecione</option>
                 <option>Ação</option>
                 <option>Aventura</option>
@@ -97,7 +97,7 @@
 
             <div class="col-md-4">
               <label for="classificacao" class="form-label">Classificação Indicativa</label>
-              <select class="form-select" id="classificacao" name="classificacao">
+              <select class="form-select" id="classificacao" name="classificacao" required>
                 <option selected value="">Selecione</option>
                 <option>Livre</option>
                 <option>10</option>
@@ -110,7 +110,7 @@
 
             <div class="col-md-4">
               <label for="paisOrigem" class="form-label">País de Origem</label>
-              <select class="form-select" id="paisOrigem" name="paisOrigem">
+              <select class="form-select" id="paisOrigem" name="paisOrigem" required>
                 <option selected value="">Selecione</option>
                 <option>Brasil</option>
                 <option>Estados Unidos</option>
@@ -129,7 +129,7 @@
 
             <div class="col-md-4">
               <label for="idiomaOriginal" class="form-label">Idioma Original</label>
-              <select class="form-select" id="idiomaOriginal" name="idiomaOriginal">
+              <select class="form-select" id="idiomaOriginal" name="idiomaOriginal" required>
                 <option selected value="">Selecione</option>
                 <option>Português</option>
                 <option>Inglês</option>
@@ -146,7 +146,7 @@
 
             <div class="col-md-6">
               <label for="diretor" class="form-label">Diretor</label>
-              <input type="text" class="form-control" id="diretor" name="diretor" placeholder="Ex.: Fernando Meirelles">
+              <input type="text" class="form-control" id="diretor" name="diretor" placeholder="Ex.: Fernando Meirelles" required>
             </div>
 
             <div class="col-md-6">
@@ -185,7 +185,7 @@
 
             <div class="col-md-5">
               <label for="status" class="form-label">Status</label>
-              <select class="form-select" id="status" name="status">
+              <select class="form-select" id="status" name="status" required>
                 <option selected value="">Selecione</option>
                 <option>Em Produção</option>
                 <option>Pós-Produção</option>
