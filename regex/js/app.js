@@ -56,60 +56,71 @@ function fnValidarCampos(){
     if(filmeTitulo.length < 1 || filmeTitulo == ""){
         campoResultado.innerText = 
         "O título informado é muito curto."
+        fnExibirResultadoVermelho()
         return
     }
     if(filmeTitulo.length > 200){
         campoResultado.innerText = "O título informado é muito longo."
+        fnExibirResultadoVermelho()
         return
     }
 
     // 2. Título Original
     if(filmeTituloOriginal.length < 1 || filmeTituloOriginal == ""){
-        campoResultado.innerText = 
-        "O título original informado é muito curto."
+        campoResultado.innerText = "O título original informado é muito curto."
+        fnExibirResultadoVermelho()
         return
     }
     if(filmeTituloOriginal.length > 200){
         campoResultado.innerText = "O título original informado é muito longo."
+        fnExibirResultadoVermelho()
         return
     }
 
     // 3. Ano de Produção
     if(regexNumeros.test(anoProducao) == false || anoProducao <= 1888){
-        campoResultado.innerText = "Informe um ano válido."
+        campoResultado.innerText = "Informe um ano de produção válido."
+        fnExibirResultadoVermelho()
         return
     }
     if(anoProducao > anoAtual + 5){
         campoResultado.innerText = 
-        "O ano informado não pode ser depois do que 5 anos no futuro."
+        "O ano de produção informado não pode ser depois de 5 anos no futuro."
+        fnExibirResultadoVermelho()
         return
     }
 
     // 4. Data de Lançamento
     if(regexDataLancamento.test(dataLancamento.toString() ) == false){
-        campoResultado.innerText = "Informe uma data válida."
+        campoResultado.innerText = "Informe uma data de lançamento válida."
+        fnExibirResultadoVermelho()
         return
     }
     if(dataLancamentoAno < anoProducao){
-        campoResultado.innerText = "A data informada possui um conflito com o ano de produção."
+        campoResultado.innerText = "A data de lançamento informada possui um conflito com o ano de produção."
+        fnExibirResultadoVermelho()
         return
     }
     if(dataLancamentoAno > anoAtual + 5){
-        campoResultado.innerText = "A data informada não pode ser depois do que 5 anos no futuro."
+        campoResultado.innerText = "A data de lançamento informada não pode ser depois do que 5 anos no futuro."
+        fnExibirResultadoVermelho()
         return
     }
 
     // 5. Duração (Minutos)
     if(regexDuracaoMinutos.test(duracaoMinutos.toString() ) == false){
         campoResultado.innerText = "Informe uma duração válida."
+        fnExibirResultadoVermelho()
         return
     }
     if(duracaoMinutos < 1){
         campoResultado.innerText = "A duração informada é muito curta."
+        fnExibirResultadoVermelho()
         return
     }
     if(duracaoMinutos > 600){
         campoResultado.innerText = "A duração informada é muito longa."
+        fnExibirResultadoVermelho()
         return
     }
 
@@ -117,6 +128,7 @@ function fnValidarCampos(){
     if(generosPermitidos.some(
         generos => generos.toLowerCase() == generoPrincipal.toLowerCase() ) == false){
             campoResultado.innerText = "O gênero principal informado é inválido."
+            fnExibirResultadoVermelho()
             return
     }
 
@@ -124,6 +136,7 @@ function fnValidarCampos(){
     if(subgenerosPermitidos.some(
         subgeneros => subgeneros.toLowerCase() == subgenero.toLowerCase() ) == false){
             campoResultado.innerText = "O subgênero informado é inválido."
+            fnExibirResultadoVermelho()
             return
     }
     
@@ -131,6 +144,7 @@ function fnValidarCampos(){
     if(classificacoesPermitidas.some(
         classificacoes => classificacoes.toLowerCase() == classificacao.toLowerCase() ) == false){
             campoResultado.innerText = "A classificação indicativa informada é inválida."
+            fnExibirResultadoVermelho()
             return
     }
 
@@ -139,6 +153,7 @@ function fnValidarCampos(){
         paises => paises.toLowerCase() == paisOrigem.toLowerCase() ) == false
     ){
         campoResultado.innerText = "O país de origem informado é inválido."
+        fnExibirResultadoVermelho()
         return
     }
 
@@ -147,77 +162,91 @@ function fnValidarCampos(){
         idiomas => idiomas.toLowerCase() == idiomaOriginal.toLowerCase() ) == false
     ){
         campoResultado.innerText = "O idioma original informado é inválido."
+        fnExibirResultadoVermelho()
         return
     }
 
     // 11. Diretor
     if(nomeDiretor.length < 2){
         campoResultado.innerText = "O nome completo do diretor deve ser informado."
+        fnExibirResultadoVermelho()
         return
     }
 
     if(nomeDiretor.length > 150){
         campoResultado.innerText = "O nome do diretor informado é muito longo."
+        fnExibirResultadoVermelho()
         return
     }
 
     if(regexNomeDiretor.test(nomeDiretor) == false){
         campoResultado.innerText = "Informe um nome válido para o diretor."
+        fnExibirResultadoVermelho()
         return
     }
 
     // 12. Produtora
     if(produtora.length < 2){
         campoResultado.innerText = "O nome informado da produtora é muito curto."
+        fnExibirResultadoVermelho()
         return
     }
 
     if(produtora.length > 200){
         campoResultado.innerText = "O nome informado da produtora é muito longo."
+        fnExibirResultadoVermelho()
         return
     }
 
     // 13. Distribuidora
     if(distribuidora.length < 2){
         campoResultado.innerText = "O nome informado da distribuidora é muito curto."
+        fnExibirResultadoVermelho()
         return
     }
 
     if(distribuidora.length > 200){
         campoResultado.innerText = "O nome informado da distribuidora é muito longo."
+        fnExibirResultadoVermelho()
         return
     }
 
     // 14. Orçamento
     if(regexNumeros.test(orcamento) == false){
         campoResultado.innerText = "O orçamento informado deve ser um valor numérico válido."
+        fnExibirResultadoVermelho()
         return
     }
 
     if(orcamento <= 0){
         campoResultado.innerText = "O orçamento informado não pode ser menor ou igual a zero."
+        fnExibirResultadoVermelho()
         return
     }
 
     // 15. Receita de Bilheteria
     if(regexNumeros.test(receitaBilheteria) == false){
         campoResultado.innerText = "A receita de bilheteria informada deve ser um valor numérico válido."
+        fnExibirResultadoVermelho()
         return
     }
 
     if(receitaBilheteria < 0){
         campoResultado.innerText = "A receita de bilheteria informada não pode ser menor que zero."
+        fnExibirResultadoVermelho()
         return
     }
 
     // 16. Nota Média
     if(regexNumeros.test(notaMedia) == false){
         campoResultado.innerText = "A nota média informada deve ser um valor numérico válido."
+        fnExibirResultadoVermelho()
         return
     }
 
     if(notaMedia < 0 || notaMedia > 10){
         campoResultado.innerText = "A nota média informada deve ser entre 0 e 10."
+        fnExibirResultadoVermelho()
         return
     }
 
@@ -226,6 +255,7 @@ function fnValidarCampos(){
         s => s.toLowerCase() == status.toLowerCase() ) == false
     ){
         campoResultado.innerText = "O status informado é inválido."
+        fnExibirResultadoVermelho()
         return
     }
 
@@ -234,9 +264,14 @@ function fnValidarCampos(){
         d => d.toLowerCase() == disponibilidadeStreaming.toLowerCase() ) == false 
     ){
         campoResultado.innerText = "A disponibilidade do filme para streaming está inválida."
+        fnExibirResultadoVermelho()
         return
     }
 
     campoResultado.innerText = "O filme foi cadastrado com sucesso!"
     campoResultado.style.color = "green"
+}
+
+function fnExibirResultadoVermelho(){
+    campoResultado.style.color = "red"
 }
